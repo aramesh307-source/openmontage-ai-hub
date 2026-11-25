@@ -1,0 +1,2 @@
+WORKER_TOKEN=replace-with-a-long-random-secret
+APP_TOKEN=optional-private-api-token
