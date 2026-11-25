@@ -9,7 +9,6 @@
       "base_model": "Wan-AI/Wan2.1-T2V-1.3B",
       "source_repo": "NSFW-API/NSFW_Wan_1.3b",
       "checkpoint": "wan_1.3B_exp_e14.safetensors",
-      "checkpoint_size_bytes": 0,
       "checkpoint_sha256": "86daed5f43a68d7be2ca1f0e85d2ac51f3ba7fb735c76fd9574323e18fe40c6c",
       "checkpoint_url": "https://huggingface.co/NSFW-API/NSFW_Wan_1.3b/resolve/main/wan_1.3B_exp_e14.safetensors",
       "license": "creativeml-openrail-m",
