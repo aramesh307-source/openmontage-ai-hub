@@ -64,3 +64,33 @@ Open `kaggle_worker/openmontage_worker.ipynb` (to be added in the next milestone
 6. Download generated clips and assemble a 1080p MP4 locally.
 
 No paid API is enabled by default. No voice model is included.
+
+
+## Community Wan checkpoint evaluation (experimental)
+
+Candidate evaluated: `NSFW-API/NSFW_Wan_1.3b`, checkpoint `wan_1.3B_exp_e14.safetensors`.
+
+- The community model card identifies it as a Wan 2.1 T2V 1.3B fine-tune and recommends experimental epoch 14 over its older checkpoints.
+- The checkpoint file is listed at 2.84 GB. This is download size, **not** runtime VRAM.
+- The repository declares `creativeml-openrail-m`. Read and comply with that model license before use or redistribution; do not assume the base Wan Apache-2.0 license replaces the fine-tune license.
+- The model card itself reports remaining artifact/temporal-coherence limitations and says it has no built-in safety filters.
+- The official Wan 2.1 T2V-1.3B card reports 8.19 GB VRAM for the base model and recommends 480p. This is not a benchmark of the community fine-tune on Tesla T4.
+- Kaggle's two T4 cards have separate 14.56 GB VRAM pools. They do not become one 29 GB GPU. Start with GPU 0 only.
+- **Compatibility status: NOT GPU-VALIDATED.** A 2.84 GB checkpoint file does not prove the community weights can be loaded into the current Wan code path or that inference fits a T4. The UI therefore lists this engine as experimental/unavailable until a real end-to-end test passes.
+- The current Kaggle environment's package versions must also be reconciled before model download/inference; do not blindly install the repository's full requirements file or replace the preinstalled CUDA PyTorch.
+
+Model source: https://huggingface.co/NSFW-API/NSFW_Wan_1.3b
+Recommended checkpoint: https://huggingface.co/NSFW-API/NSFW_Wan_1.3b/blob/main/wan_1.3B_exp_e14.safetensors
+
+### Activation gate
+
+Do not enable this engine in production until all checks pass on the actual Kaggle T4 session:
+1. Download the single e14 checkpoint and verify SHA-256 against the Hugging Face file metadata.
+2. Confirm its tensor keys/shapes match the Wan 2.1 T2V-1.3B transformer expected by the loader; document any conversion.
+3. Load on one T4 using FP16 and the supported offload path.
+4. Generate and decode a short 480p test clip without OOM or corrupted output.
+5. Record peak VRAM, generation time, output dimensions, and model/license revision.
+
+### Safety and usage boundary
+
+This experimental adult-oriented checkpoint must only be used for lawful synthetic adult content. Do not use it to depict minors, sexualize anyone under 18, create non-consensual intimate imagery, or generate intimate/sexual depictions of real people. Do not remove these restrictions when exposing the engine to users.
