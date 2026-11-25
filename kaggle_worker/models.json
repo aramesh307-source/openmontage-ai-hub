@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "engines": [
+    {
+      "id": "wan21-community-nsfw-e14",
+      "label": "Community Wan 2.1 NSFW e14 (experimental)",
+      "status": "disabled_pending_gpu_validation",
+      "task": "text-to-video",
+      "base_model": "Wan-AI/Wan2.1-T2V-1.3B",
+      "source_repo": "NSFW-API/NSFW_Wan_1.3b",
+      "checkpoint": "wan_1.3B_exp_e14.safetensors",
+      "checkpoint_size_bytes": 0,
+      "checkpoint_sha256": "86daed5f43a68d7be2ca1f0e85d2ac51f3ba7fb735c76fd9574323e18fe40c6c",
+      "checkpoint_url": "https://huggingface.co/NSFW-API/NSFW_Wan_1.3b/resolve/main/wan_1.3B_exp_e14.safetensors",
+      "license": "creativeml-openrail-m",
+      "target_resolution": "832x480",
+      "preferred_dtype": "float16",
+      "target_gpu": "single Tesla T4 16GB-class (unverified)",
+      "notes": [
+        "Checkpoint download size is 2.84 GB; runtime VRAM is not implied.",
+        "Do not pool the two Kaggle T4 GPUs as one VRAM space.",
+        "Requires tensor-key/shape compatibility verification and a real end-to-end T4 test.",
+        "Adult synthetic content only; no minors, non-consensual intimate imagery, or sexualized real-person depictions."
+      ]
+    }
+  ]
+}
