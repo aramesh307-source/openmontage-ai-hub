@@ -1,0 +1,1 @@
+{"name":"openmontage-ai-hub-api","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"wrangler dev","deploy":"wrangler deploy","db:init":"wrangler d1 execute openmontage-jobs --local --file=./schema.sql"},"devDependencies":{"wrangler":"^4.0.0"}}
